@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <com.csdn.roundview.RoundTextView
+        android:id="@+id/text"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:text="内网IP：${localIPAddress}:${port}提供服务" />
+
+    <com.csdn.roundview.RoundTextView
+        android:id="@+id/start_server"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
+        android:background="#673AB7"
+        android:gravity="center"
+        android:text="重启服务"
+        android:textColor="@color/white"
+        app:rRadius="5dp" />
+
+    <com.csdn.roundview.RoundTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:text="Websocket"
+        android:textSize="16sp" />
+
+    <com.csdn.roundview.RoundTextView
+        android:id="@+id/text_web"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:text="内网IP：${localIPAddress}:${port}提供服务" />
+
+    <com.csdn.roundview.RoundTextView
+        android:id="@+id/start_websocket"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
+        android:background="#673AB7"
+        android:gravity="center"
+        android:text="重启websocket服务"
+        android:textColor="@color/white"
+        app:rRadius="5dp" />
+
+    <com.csdn.roundview.RoundFrameLayout
+        android:layout_width="300dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="10dp"
+        app:rRadius="5dp"
+        app:rStrokeColor="#673AB7"
+        app:rStrokeWidth="1dp">
+
+        <EditText
+            android:id="@+id/socket_client_edt"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@null"
+            android:gravity="center"
+            android:hint="请输入socket地址" />
+    </com.csdn.roundview.RoundFrameLayout>
+
+    <com.csdn.roundview.RoundTextView
+        android:id="@+id/connect_websocket"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="5dp"
+        android:background="#673AB7"
+        android:gravity="center"
+        android:text="连接websocket"
+        android:textColor="@color/white"
+        app:rRadius="5dp" />
+</LinearLayout>

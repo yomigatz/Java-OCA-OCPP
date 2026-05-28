@@ -37,6 +37,7 @@ pluginManagement {
             }
         }
         mavenCentral()
+        maven { url = uri("https://jitpack.io") }
         gradlePluginPortal()
     }
 }
@@ -45,11 +46,14 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven { url = uri("https://jitpack.io") }
     }
 }
 
 rootProject.name = "Java-OCA-OCPP"
 include(":app")
+include(":net-core")
+include(":net-gson")
 
 include(":ocpp16")
 include(":ocpp16j")
@@ -66,3 +70,7 @@ project(":ocpp16j").projectDir = file("./ocpp-v1_6-json")
 //project(":ocpp16-test").projectDir = file("./ocpp-v1_6-test")
 project(":ocpp2").projectDir = file("./ocpp-v2")
 //project(":ocpp2-test").projectDir = file("./ocpp-v2-test")
+
+
+project(":net-core").projectDir = file("./net/core")
+project(":net-gson").projectDir = file("./net/gson")

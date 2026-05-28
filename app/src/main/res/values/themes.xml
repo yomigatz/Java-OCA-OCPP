@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.OcppSample" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.OcppSample" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <!-- 窗口背景颜色 -->
+        <item name="android:windowBackground">#FFF5F5F5</item>
+        <!-- 应用的主要色调，ActionBar Toolbar 默认使用该颜色 -->
+        <item name="colorPrimary">#4CAF50</item>
+        <!-- 应用的主要暗色调，状态栏默认使用该颜色 -->
+        <item name="colorPrimaryDark">#4CAF50</item>
+        <!-- 应用的强调色，CheckBox RadioButton Switch 等一般控件的选中效果默认采用该颜色 -->
+        <item name="colorAccent">#4CAF50</item>
+    </style>
 </resources>
