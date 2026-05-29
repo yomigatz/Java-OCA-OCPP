@@ -79,6 +79,9 @@ androidServer-gson = { module = "com.github.fengzhizi715.AndroidServer:gson", ve
 kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "kotlinxCoroutines" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
 
+# 内置几种了常用的弹窗，十几种良好的动画...   https://github.com/junixapp/XPopup
+xpopup = { group = "com.github.li-xiaojun", name = "XPopup", version = "2.10.0" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

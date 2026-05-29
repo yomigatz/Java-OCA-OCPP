@@ -95,4 +95,9 @@ dependencies {
     implementation("com.github.fengzhizi715.SAF-Kotlin-Utils:saf-kotlin-utils:v0.23")
     implementation("com.neovisionaries:nv-websocket-client:2.14")
 
+    // 扫码
+    implementation("com.github.jenly1314:zxing-lite:3.4.1")
+    // 弹窗实现
+    implementation(libs.xpopup)
+
 }

@@ -6,5 +6,30 @@
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+
+    <!--line-->
+    <color name="colorHorizontalLine">#BABABA</color>
+    <color name="colorVerticalLine">#F2F2F2</color>
+    <color name="colorDashedLine">#A6B1C0</color>
+    <color name="divider_normal_theme_E9">#FFE9E9E9</color>
+    <!--common-->
+    <color name="common_70">#B3333333</color>
+    <color name="white">#FFFFFF</color>
+    <!-- 主题色 -->
+    <color name="app_brand_color">#4CAF50</color>
+    <color name="brand_light_theme">@color/app_brand_color</color>
+    <!-- 文字颜色 -->
+    <color name="primary_text_light_theme">#333333</color>
+    <color name="secondary_text_light_theme">#999999</color>
+    <color name="third_text_light_theme">#FF656565</color>
+    <!-- 窗口基色 -->
+    <color name="foundation_light_theme">#FFF5F5F5</color>
+
+    <!--++++++++++++++++++++++++++++++++++++++++++==-->
+    <color name="brand_normal_theme">@color/brand_light_theme</color>
+    <color name="primary_text_normal_theme">@color/primary_text_light_theme</color>
+    <color name="secondary_text_normal_theme">@color/secondary_text_light_theme</color>
+    <color name="third_text_normal_theme">@color/third_text_light_theme</color>
+    <color name="foundation_normal_theme">@color/foundation_light_theme</color>
 </resources>

@@ -32,7 +32,7 @@ fun startHttpServer(context: Context, androidServer: AndroidServer) {
         }
         .post("/uploadLog") { request, response: Response ->
             val requestBody = request.content()
-            val rss  = request.headers()
+            val rss = request.headers()
             response.setBodyText(requestBody)
         }
         .get("/downloadFile") { request, response: Response ->
@@ -68,26 +68,13 @@ fun startHttpServer(context: Context, androidServer: AndroidServer) {
         .start()
 }
 
-fun startSocketServer(androidServer: AndroidServer) {
+fun startSocketServer(
+    androidServer: AndroidServer,
+    path: String,
+    listener: SocketListener<String>
+) {
     androidServer
-        .socketAndWS("/ws", object : SocketListener<String> {
-            override fun onMessageResponseServer(msg: String, ChannelId: String) {
-                LogManager.d("SocketService", "ChannelId = $ChannelId msg = $msg")
-            }
-
-            override fun onChannelConnect(channel: Channel) {
-                val insocket = channel.remoteAddress() as InetSocketAddress
-                val clientIP = insocket.address.hostAddress
-                LogManager.d("SocketService", "connect client: $clientIP")
-
-            }
-
-            override fun onChannelDisConnect(channel: Channel) {
-                val ip = channel.remoteAddress().toString()
-                LogManager.d("SocketService", "disconnect client: $ip")
-            }
-
-        })
+        .socketAndWS(path, listener)
         .start()
 }
 

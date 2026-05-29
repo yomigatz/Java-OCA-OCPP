@@ -32,7 +32,7 @@ public class SocketHelper {
 
 
     // 心跳间隔
-    private static final long HEARTBEAT_INTERVAL = 5 * 1000L;
+    private static final long HEARTBEAT_INTERVAL = 30 * 1000L;
 
     // Socket连接监听
     private SocketConnectListener mSocketConnectListener;

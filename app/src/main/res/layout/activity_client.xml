@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.csdn.roundview.RoundLinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_margin="20dp"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        app:rRadius="5dp"
+        app:rStrokeColor="#673AB7"
+        app:rStrokeWidth="1dp">
+
+        <TextView
+            android:id="@+id/socket_client_edt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:gravity="center"
+            android:hint="请输入socket地址"
+            android:maxLines="1"
+            android:singleLine="true" />
+
+        <ImageView
+            android:id="@+id/scan"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="8dp"
+            android:src="@drawable/ic_scan_code" />
+    </com.csdn.roundview.RoundLinearLayout>
+
+    <com.csdn.roundview.RoundTextView
+        android:id="@+id/connect"
+        android:layout_width="150dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="5dp"
+        android:background="#673AB7"
+        android:gravity="center"
+        android:text="开启连接"
+        android:textColor="@color/white"
+        app:rRadius="5dp" />
+
+    <LinearLayout
+        android:id="@+id/connected_layout"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.csdn.roundview.RoundTextView
+            android:id="@+id/disconnect"
+            android:layout_width="150dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="5dp"
+            android:background="#673AB7"
+            android:gravity="center"
+            android:text="断开连接"
+            android:textColor="@color/white"
+            app:rRadius="5dp" />
+
+        <com.csdn.roundview.RoundFrameLayout
+            android:layout_width="match_parent"
+            android:layout_marginTop="20dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            app:rRadius="5dp"
+            app:rStrokeColor="#673AB7"
+            app:rStrokeWidth="1dp">
+
+            <EditText
+                android:id="@+id/input_content_edt"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@null"
+                android:gravity="center"
+                android:hint="请输入内容"
+                android:maxLines="1"
+                android:singleLine="true" />
+        </com.csdn.roundview.RoundFrameLayout>
+
+        <com.csdn.roundview.RoundTextView
+            android:id="@+id/send"
+            android:layout_width="150dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center"
+            android:layout_marginTop="5dp"
+            android:background="#673AB7"
+            android:gravity="center"
+            android:text="发送消息"
+            android:textColor="@color/white"
+            app:rRadius="5dp" />
+    </LinearLayout>
+
+</LinearLayout>
