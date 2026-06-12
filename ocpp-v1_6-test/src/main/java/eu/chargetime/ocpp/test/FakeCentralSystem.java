@@ -72,7 +72,7 @@ public class FakeCentralSystem {
           JSONConfiguration.get().setParameter(JSONConfiguration.REUSE_ADDR_PARAMETER, true);
       server = new JSONTestServer(serverCoreProfile, configuration);
     } else {
-      server = new SOAPTestServer(serverCoreProfile);
+//      server = new SOAPTestServer(serverCoreProfile);
     }
 
     initializeServer();

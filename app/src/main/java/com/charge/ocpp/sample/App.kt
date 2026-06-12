@@ -2,6 +2,7 @@ package com.charge.ocpp.sample
 
 import android.content.Context
 import androidx.multidex.MultiDexApplication
+import com.common.charge.data.DataManage
 
 class App : MultiDexApplication() {
 
@@ -19,5 +20,6 @@ class App : MultiDexApplication() {
     override fun onCreate() {
         super.onCreate()
         mApplication = this
+        DataManage.init(this)
     }
 }

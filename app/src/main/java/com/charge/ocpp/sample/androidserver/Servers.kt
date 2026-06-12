@@ -23,7 +23,16 @@ import java.net.InetSocketAddress
 fun startHttpServer(context: Context, androidServer: AndroidServer) {
 
     androidServer
-        .get("/hello") { _, response: Response ->
+        .post(Api.EMAIL) { request, response ->
+            onSendEmail(request, response)
+        }
+        .post(Api.REGISTER) { request, response ->
+            onRegister(request, response)
+        }
+        .post(Api.LOGIN) { request, response ->
+            onLogin(request, response)
+        }
+        .post("/hello") { _, response: Response ->
             response.setBodyText("hello world")
         }
         .get("/sayHi/{name}") { request, response: Response ->
@@ -32,7 +41,6 @@ fun startHttpServer(context: Context, androidServer: AndroidServer) {
         }
         .post("/uploadLog") { request, response: Response ->
             val requestBody = request.content()
-            val rss = request.headers()
             response.setBodyText(requestBody)
         }
         .get("/downloadFile") { request, response: Response ->
@@ -53,8 +61,7 @@ fun startHttpServer(context: Context, androidServer: AndroidServer) {
             f.writeBytes(byteArray)
 
             response.setBodyText("upload success")
-        }
-        .filter("/sayHi/*", object : HttpFilter {
+        }.filter("/sayHi/*", object : HttpFilter {
             override fun before(request: Request): Boolean {
                 LogManager.d("HttpService", "before....")
                 return true
@@ -64,39 +71,32 @@ fun startHttpServer(context: Context, androidServer: AndroidServer) {
                 LogManager.d("HttpService", "after....")
             }
 
-        })
-        .start()
+        }).start()
 }
 
 fun startSocketServer(
-    androidServer: AndroidServer,
-    path: String,
-    listener: SocketListener<String>
+    androidServer: AndroidServer, path: String, listener: SocketListener<String>
 ) {
-    androidServer
-        .socketAndWS(path, listener)
-        .start()
+    androidServer.socketAndWS(path, listener).start()
 }
 
 fun startWebSocketServer(androidServer: AndroidServer) {
-    androidServer
-        .websocket("/ws", object : SocketListener<String> {
-            override fun onMessageResponseServer(msg: String, ChannelId: String) {
-                Logg.d("WebSocketService ChannelId = $ChannelId msg = $msg")
-            }
+    androidServer.websocket("/ws", object : SocketListener<String> {
+        override fun onMessageResponseServer(msg: String, ChannelId: String) {
+            Logg.d("WebSocketService ChannelId = $ChannelId msg = $msg")
+        }
 
-            override fun onChannelConnect(channel: Channel) {
-                val insocket = channel.remoteAddress() as InetSocketAddress
-                val clientIP = insocket.address.hostAddress
-                Logg.d("WebSocketService  connect client: $clientIP")
+        override fun onChannelConnect(channel: Channel) {
+            val insocket = channel.remoteAddress() as InetSocketAddress
+            val clientIP = insocket.address.hostAddress
+            Logg.d("WebSocketService  connect client: $clientIP")
 
-            }
+        }
 
-            override fun onChannelDisConnect(channel: Channel) {
-                val ip = channel.remoteAddress().toString()
-                Logg.d("WebSocketService disconnect client: $ip")
-            }
+        override fun onChannelDisConnect(channel: Channel) {
+            val ip = channel.remoteAddress().toString()
+            Logg.d("WebSocketService disconnect client: $ip")
+        }
 
-        })
-        .start()
+    }).start()
 }

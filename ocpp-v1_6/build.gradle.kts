@@ -63,4 +63,5 @@ dependencies {
     implementation(project(":ocpp-common"))
     implementation(libs.mockito.core)
     implementation(libs.hamcrest.all)
+    implementation(libs.jaxb.api)
 }

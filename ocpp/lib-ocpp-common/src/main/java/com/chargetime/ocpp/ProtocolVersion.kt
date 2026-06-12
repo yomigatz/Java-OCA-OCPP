@@ -1,0 +1,54 @@
+/*
+ * ChargeTime.eu - Java-OCA-OCPP
+ *
+ * Copyright (C) 2023 Robert Schlabbach (robert.schlabbach@ubitricity.com)
+ *
+ * MIT License
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+package com.chargetime.ocpp
+
+/** enum of protocol versions along with their registered WebSocket sub-protocol names  */
+enum class ProtocolVersion(subProtocolName: String) {
+    OCPP1_6("ocpp1.6"),
+    OCPP2_0_1("ocpp2.0.1"),
+    OCPP2_1("ocpp2.1");
+
+    val subProtocolName: String?
+
+    init {
+        this.subProtocolName = subProtocolName
+    }
+
+    companion object {
+        private val MAP: MutableMap<String?, ProtocolVersion?> =
+            HashMap<String?, ProtocolVersion?>()
+
+        init {
+            for (protocolVersion in entries) {
+                MAP.put(protocolVersion.subProtocolName, protocolVersion)
+            }
+        }
+
+        fun fromSubProtocolName(subProtocolName: String?): ProtocolVersion? {
+            return MAP.get(subProtocolName)
+        }
+    }
+}

@@ -293,10 +293,10 @@ public class FakeChargePoint {
         client = new JSONTestClient(core);
         url = "ws://127.0.0.1:8887";
         break;
-      case SOAP:
-        client = new SOAPTestClient(new URL("http://127.0.0.1:8889"), core);
-        url = "http://127.0.0.1:8890";
-        break;
+//      case SOAP:
+//        client = new SOAPTestClient(new URL("http://127.0.0.1:8889"), core);
+//        url = "http://127.0.0.1:8890";
+//        break;
     }
 
     client.addFeatureProfile(smartCharging);

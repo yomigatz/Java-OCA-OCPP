@@ -1,0 +1,113 @@
+{
+  "_note1": "KEEP THIS FILE! Check it into a version control system (VCS) like git.",
+  "_note2": "ObjectBox manages crucial IDs for your object model. See docs for details.",
+  "_note3": "If you have VCS merge conflicts, you must resolve them according to ObjectBox docs.",
+  "entities": [
+    {
+      "id": "1:8016891710558707545",
+      "lastPropertyId": "11:8296156129191061690",
+      "name": "UserInfoEntity",
+      "properties": [
+        {
+          "id": "1:5947697634359841812",
+          "name": "id",
+          "type": 6,
+          "flags": 129
+        },
+        {
+          "id": "2:3315339074677002773",
+          "name": "username",
+          "type": 9
+        },
+        {
+          "id": "3:5170529611763584215",
+          "name": "createTime",
+          "type": 6
+        },
+        {
+          "id": "4:6722266571077434290",
+          "name": "updateTime",
+          "type": 6
+        },
+        {
+          "id": "5:3517112322386117611",
+          "name": "level",
+          "type": 5
+        },
+        {
+          "id": "6:4587121403367018155",
+          "name": "email",
+          "type": 9
+        },
+        {
+          "id": "8:5995195467017295856",
+          "name": "sex",
+          "type": 5
+        },
+        {
+          "id": "9:7611667765453807291",
+          "name": "phoneNumber",
+          "type": 9
+        },
+        {
+          "id": "10:2703105438862457771",
+          "name": "token",
+          "type": 9
+        },
+        {
+          "id": "11:8296156129191061690",
+          "name": "pswMd5",
+          "type": 9
+        }
+      ],
+      "relations": []
+    },
+    {
+      "id": "2:6096811176796200653",
+      "lastPropertyId": "5:512622095173315765",
+      "name": "EmailCodeEntity",
+      "properties": [
+        {
+          "id": "1:7492396512460690668",
+          "name": "id",
+          "type": 6,
+          "flags": 129
+        },
+        {
+          "id": "2:2564156848701917467",
+          "name": "email",
+          "type": 9
+        },
+        {
+          "id": "3:7602893180695232229",
+          "name": "code",
+          "type": 9
+        },
+        {
+          "id": "4:1504685705833308477",
+          "name": "type",
+          "type": 5
+        },
+        {
+          "id": "5:512622095173315765",
+          "name": "createTime",
+          "type": 6
+        }
+      ],
+      "relations": []
+    }
+  ],
+  "lastEntityId": "2:6096811176796200653",
+  "lastIndexId": "0:0",
+  "lastRelationId": "0:0",
+  "lastSequenceId": "0:0",
+  "modelVersion": 5,
+  "modelVersionParserMinimum": 5,
+  "retiredEntityUids": [],
+  "retiredIndexUids": [],
+  "retiredPropertyUids": [
+    4066393427806160759
+  ],
+  "retiredRelationUids": [],
+  "version": 1
+}

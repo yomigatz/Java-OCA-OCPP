@@ -40,6 +40,15 @@ android {
         viewBinding = true
         dataBinding = true
     }
+
+    // 将 packaging 块移到这里
+    packaging {
+//        resources.excludes.add("META-INF/NOTICE.md")
+        resources.excludes.add("META-INF/LICENSE-2.0.txt")
+        resources.excludes.add("META-INF/LICENSE.md")
+        resources.excludes.add("META-INF/NOTICE.md")
+        resources.pickFirsts.add("LICENSE-2.0.txt")
+    }
 }
 
 dependencies {
@@ -99,5 +108,7 @@ dependencies {
     implementation("com.github.jenly1314:zxing-lite:3.4.1")
     // 弹窗实现
     implementation(libs.xpopup)
+    implementation(project(":lib-server-data"))
+    implementation(project(":lib-utils"))
 
 }
